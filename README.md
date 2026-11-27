@@ -6,29 +6,9 @@
 
 *A PWA template (Vite + React + TypeScript + Supabase) for monitoring production batches on a factory floor plan, with daily to-dos, equipment booking and web push. Extracted from a system I built and ran on a real production floor.*
 
-<p align="center"><b>① 메인 화면</b> — 공정실 평면도 위에 배치 위치와 진행률 표시</p>
-<p align="center">
-  <img src="docs/images/floorplan.png" alt="PC 평면도 화면: 공정실별 배치, 진행률, 다가오는 일정" width="72%">
-  <img src="docs/images/schedule-mobile.png" alt="모바일 배치 목록 화면: 공정별 진행 중·대기 배치" width="22%">
-</p>
+https://github.com/user-attachments/assets/9eb4b733-fd31-405f-aa5e-c5ec37c7c3c7
 
-<p align="center"><b>② 배치 편집</b> — 공정 시작 시각·소요시간만 넣으면 뒤 공정이 자동 계산</p>
-<p align="center">
-  <img src="docs/images/edit-pc.png" alt="PC 배치 편집 창: 공정별 수량·차감과 공정1~5 일정 입력" width="72%">
-  <img src="docs/images/edit-mobile.png" alt="모바일 배치 정보 수정 화면" width="22%">
-</p>
-
-<p align="center"><b>③ 할 일 목록</b> — 배치 일정에서 작업자별 할 일을 자동 생성</p>
-<p align="center">
-  <img src="docs/images/todo-pc.png" alt="PC 작업자별 1일 할 일 목록 창" width="72%">
-  <img src="docs/images/todo-mobile.png" alt="모바일 할 일 목록 화면" width="22%">
-</p>
-
-<p align="center"><b>④ 배치 스케줄</b> — 로트별 공정 일정을 시간 막대로 한눈에</p>
-<p align="center">
-  <img src="docs/images/schedule-pc.png" alt="PC 배치 스케줄 화면: 로트별 공정1~5 일정 막대와 현재 시각 선" width="96%">
-</p>
-<p align="center"><sub>더미 데이터 화면 · 왼쪽 PC, 오른쪽 휴대폰</sub></p>
+<p align="center"><sub>더미 데이터로 녹화한 1분 소개 영상 · PC 화면 다음에 휴대폰 화면</sub></p>
 
 > ## ⚠️ 먼저 읽어 주세요 — 보안
 > 이 저장소의 보안 설정은 **"등록된 직원으로 로그인한 사용자만 읽고 쓴다"는 가장 기본적인 예시**뿐입니다.
