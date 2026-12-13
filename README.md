@@ -15,12 +15,18 @@ https://github.com/user-attachments/assets/9eb4b733-fd31-405f-aa5e-c5ec37c7c3c7
 원본 제조 기록 시스템(MES·eBR·ERP 등)을 건드리지 않는 **비핵심 현장 지원 도구**로 분리해, 수기·메신저 중심 인수인계 누락과 신입 작업자 온보딩 부담을 줄이는 데 초점을 맞췄습니다.
 
 ```mermaid
-flowchart LR
-  UI["PC · 모바일 PWA<br/>(Vite · React · TS)"] -->|"Auth / RLS / Realtime"| DB["Supabase Postgres<br/>batches · timeline_logs<br/>todo_rules · todo_schedules<br/>equipment_jobs · shelf_data"]
-  DB -->|"pg_cron (1분 주기)"| PUSH["Edge Function: todo-push<br/>(Web Push VAPID)"]
-  UI -->|"보고 원문 + 로트명"| AI["Edge Function: batch-assist<br/>(Gemini Decision API)"]
-  AI -->|"선택지 분류 미리보기<br/>(사람 확인 후 반영)"| UI
-  AI -->|"해석·오류 보고 기록"| LOG["assist_log"]
+flowchart TB
+  UI["PC / Mobile PWA<br/>Vite · React · TS"]
+  DB["Supabase Postgres & Auth<br/>batches · timeline_logs · todo_rules<br/>todo_schedules · equipment_jobs · shelf_data"]
+  PUSH["Edge Function: todo-push<br/>Web Push (VAPID)"]
+  AI["Edge Function: batch-assist<br/>Gemini Decision API"]
+  LOG["assist_log<br/>AI log & flag"]
+
+  UI -- "Auth · RLS · Realtime" --> DB
+  DB -- "pg_cron (1m)" --> PUSH
+  UI -- "Report text + Lot" --> AI
+  AI -- "Preview & Approve" --> UI
+  AI -- "Save log" --> LOG
 ```
 
 - **데이터 구조·추적:** 배치 현황(`batches`), 변경 이력(`timeline_logs`: 누가·언제·무엇을), 규칙·자동 생성 할 일(`todo_rules`, `todo_schedules`), 장비 예약(`equipment_jobs`), 선반·창고(`shelf_data`), AI 해석 기록(`assist_log`)을 분리 관리합니다.
