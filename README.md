@@ -1,14 +1,31 @@
 # 공정 모니터링 대시보드 (템플릿)
 
-생산 현장의 배치(로트) 진행 상황을 평면도 위에 실시간으로 보여 주는 웹앱 템플릿입니다.
+생산 현장의 배치(로트) 진행 상황을 공정별 대시보드 위에 실시간으로 보여 주는 웹앱 템플릿입니다.
 실제 생산 현장에서 직접 만들어 운영하던 시스템에서 회사 정보를 걷어 내고, 다른 현장에서도 쓸 수 있게 정리했습니다.
 혼자서도 띄울 수 있는 가벼운 구조(Vite로 빌드한 정적 파일 + Supabase)로, 받아서 회사 공정에 맞게 고쳐 쓰는 것을 전제로 합니다.
 
-*A PWA template (Vite + React + TypeScript + Supabase) for monitoring production batches on a factory floor plan, with daily to-dos, equipment booking and web push. Extracted from a system I built and ran on a real production floor.*
+*A PWA template (Vite + React + TypeScript + Supabase) for monitoring production batches on a process dashboard, with timeline, daily to-dos, equipment booking and web push. Extracted from a system I built and ran on a real production floor.*
 
 https://github.com/user-attachments/assets/9eb4b733-fd31-405f-aa5e-c5ec37c7c3c7
 
 <p align="center"><sub>더미 데이터로 녹화한 1분 소개 영상 · PC 화면 다음에 휴대폰 화면</sub></p>
+
+## 설계 요약
+
+원본 제조 기록 시스템(MES·eBR·ERP 등)을 건드리지 않는 **비핵심 현장 지원 도구**로 분리해, 수기·메신저 중심 인수인계 누락과 신입 작업자 온보딩 부담을 줄이는 데 초점을 맞췄습니다.
+
+```mermaid
+flowchart LR
+  UI["PC · 모바일 PWA<br/>(Vite · React · TS)"] -->|"Auth / RLS / Realtime"| DB["Supabase Postgres<br/>batches · timeline_logs<br/>todo_rules · todo_schedules<br/>equipment_jobs · shelf_data"]
+  DB -->|"pg_cron (1분 주기)"| PUSH["Edge Function: todo-push<br/>(Web Push VAPID)"]
+  UI -->|"보고 원문 + 로트명"| AI["Edge Function: batch-assist<br/>(Gemini Decision API)"]
+  AI -->|"선택지 분류 미리보기<br/>(사람 확인 후 반영)"| UI
+  AI -->|"해석·오류 보고 기록"| LOG["assist_log"]
+```
+
+- **데이터 구조·추적:** 배치 현황(`batches`), 변경 이력(`timeline_logs`: 누가·언제·무엇을), 규칙·자동 생성 할 일(`todo_rules`, `todo_schedules`), 장비 예약(`equipment_jobs`), 선반·창고(`shelf_data`), AI 해석 기록(`assist_log`)을 분리 관리합니다.
+- **DB 레벨 권한 통제:** `anon` 접근을 전면 회수하고, 모든 업무 테이블에 `is_active_worker()` RLS와 `SECURITY DEFINER SET search_path = ''` RPC를 적용했습니다. 직원 관리(`admin_*`)와 민감 로그(`push_*`, `assist_log`)는 직접 쓰기를 막고 서버 함수로만 처리합니다.
+- **AI 환각·유출 차단:** AI가 임의로 문장을 지어내지 못하게 정해진 선택지 분류만 허용하고, 사람이 미리보기에서 체크한 항목만 반영하며, 개인 API 키는 서버 비밀 저장소로 분리했습니다.
 
 > ## ⚠️ 먼저 읽어 주세요 — 보안
 > 이 저장소의 보안 설정은 **"등록된 직원으로 로그인한 사용자만 읽고 쓴다"는 가장 기본적인 예시**뿐입니다.
@@ -19,7 +36,7 @@ https://github.com/user-attachments/assets/9eb4b733-fd31-405f-aa5e-c5ec37c7c3c7
 
 | 기능 | 설명 |
 |---|---|
-| 평면도 모니터링 | 공정실(공정1 → 공정2 → 공정3 → 공정4 → 공정5 → 검사 → 포장)별 배치 아이콘, 진행률, 수량 게이지, 로트 검색 |
+| 공정 보드 모니터링 | 공정별 구역(공정1 → 공정2 → 공정3 → 공정4 → 공정5 → 검사 → 포장) 배치 카드, 진행률, 수량 게이지, 요약 KPI, 로트 검색 |
 | 배치 등록·일정 | 로트별 공정 일정 입력, 앞 공정 시각으로 뒤 공정 자동 계산, 템플릿 저장 |
 | 타임라인 | 배치별 공정 일정을 시간 막대로, 변경 기록(누가·언제·무엇을) |
 | 선반·창고 화면 | 방마다 선반 칸에 물품을 끌어다 놓는 보관 현황판, 방 사이 물품 이동 |
@@ -94,7 +111,7 @@ export const VAPID_PUBLIC_KEY = '<웹 푸시 공개 키>';
 | 바꿀 것 | 위치 |
 |---|---|
 | 앱 이름 | `index.html`의 `<title>`·헤더, `manifest.webmanifest`, 새 창 화면 `sub_*/Index.html`의 `<title>` |
-| 평면도(방 배치·설비 수) | `src/main/Floorplan.tsx`의 `ROOMS`, 구역 목록 `src/batch/zone.ts`의 `ZONES`, `css/main.css` |
+| 공정 보드(구역 배치·설비 수) | `src/main/Floorplan.tsx`의 `ROOMS`, 구역 목록 `src/batch/zone.ts`의 `ZONES`, `css/main.css` |
 | 공정 이름 | `src/batch/core.ts`·`src/main/summary.ts`의 `STEP_NAMES`, `src/batch/zone.ts`, `supabase/functions/batch-assist/rules.mjs`, 화면 글자 |
 | 제품군 색상(로트 머리글자 → 제품) | `src/batch/lot.ts`의 `productLine` |
 | 같은 구역 안 배치 정렬 | `src/batch/lot.ts`의 `compareLots` |
