@@ -151,6 +151,28 @@ def run_room(browser, sub):
     return result
 
 
+# 글자 폭과 줄바꿈은 PC에 깔린 글꼴마다 다르다. 가로 위치·폭은 비교하지 않고(0이 됐는지만 본다),
+# 세로 위치·높이는 줄이 하나 더 생기는 만큼까지 허용한다
+FONT_SHIFT_PX = 40
+WIDTH, HEIGHT = 2, 3  # SNAPSHOT_DOM의 props 순서
+
+
+def dom_diff(a, b, path):
+    """화면 구조 비교: 태그·클래스·글자·스타일은 똑같아야 하고, 위치와 크기만 글꼴 차이를 허용한다."""
+    (_, ay, aw, ah), (_, by, bw, bh) = ([int(v) for v in n[3].split(",")] for n in (a, b))
+    if abs(ay - by) > FONT_SHIFT_PX or abs(ah - bh) > FONT_SHIFT_PX or (aw == 0) != (bw == 0) or (ah == 0) != (bh == 0):
+        return f"{path}[3]: {a[3]!r} != {b[3]!r}"
+    styles = [n[4].split("|") for n in (a, b)]
+    for s in styles:
+        for i in (WIDTH, HEIGHT):
+            if s[i].endswith("px"):
+                s[i] = "px"
+    d = first_diff([*a[:3], styles[0]], [*b[:3], styles[1]], path)
+    if d or len(a[5]) != len(b[5]):
+        return d or f"{path}[5]: length {len(a[5])} != {len(b[5])}"
+    return next((d for i, (x, y) in enumerate(zip(a[5], b[5])) if (d := dom_diff(x, y, f"{path}[5][{i}]"))), None)
+
+
 def first_diff(a, b, path="$"):
     if type(a) is not type(b):
         return f"{path}: {str(a)[:120]!r} != {str(b)[:120]!r}"
@@ -158,7 +180,7 @@ def first_diff(a, b, path="$"):
         for k in sorted(set(a) | set(b)):
             if k not in a or k not in b:
                 return f"{path}.{k}: missing on one side"
-            d = first_diff(a[k], b[k], f"{path}.{k}")
+            d = (dom_diff if k == "dom" else first_diff)(a[k], b[k], f"{path}.{k}")
             if d:
                 return d
         return None

@@ -6,6 +6,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
+      # 일정 코드(MMDDHHMM)와 테스트 기대값이 한국시간 기준이다. GitHub 서버의 기본값은 UTC
+      - run: tzutil /s "Korea Standard Time"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }

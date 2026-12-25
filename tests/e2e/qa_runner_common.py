@@ -11,6 +11,7 @@
 import json
 import os
 import socket
+from http.server import ThreadingHTTPServer
 
 # supabase-js가 세션을 두는 저장소 키: sb-<주소 첫 마디>-auth-token (src/config.ts의 SUPABASE_URL 기준)
 AUTH_STORAGE_KEY = "sb-your-project-ref-auth-token"
@@ -23,6 +24,10 @@ _FAKE_SESSION = {
 # 러너가 띄우는 화면은 Vite 빌드 결과(dist)다. run-tests.js가 먼저 빌드한다. 러너를 따로 돌릴 때는 먼저 npm run build
 SITE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "dist"))
 _reported = set()
+
+
+# 기본 연결 대기열(5)은 화면이 파일을 한꺼번에 요청하면 넘쳐 일부 연결이 거부된다. 모든 러너의 서버에 적용된다
+ThreadingHTTPServer.request_queue_size = 128
 
 
 def free_port():
