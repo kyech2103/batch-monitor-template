@@ -248,7 +248,7 @@ test('정적 검사: Deno.serve 입구, Buffer 없음, 파일당 300줄 이하, 
   }
   assert.ok(fs.readFileSync(path.join(ROOT, files[0]), 'utf8').includes('Deno.serve'));
   const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
-  for (const f of walk(path.join(ROOT, 'js')).filter(f => f.endsWith('.js'))) {
+  for (const f of walk(path.join(ROOT, 'src')).filter(f => /\.tsx?$/.test(f))) {
     const code = fs.readFileSync(f, 'utf8');
     assert.ok(!/GEMINI_API_KEY|generativelanguage/.test(code), `${f}에 Gemini 키·주소가 있음`);
   }

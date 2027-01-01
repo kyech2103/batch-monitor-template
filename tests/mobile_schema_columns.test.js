@@ -87,15 +87,15 @@ function validateJsColumns(jsFiles, schema) {
   return violations;
 }
 
-test('AC-1: mobile_*.js 파일의 조회/저장 열이 모두 스키마 SQL에 존재함', () => {
+test('AC-1: src/mobile 파일의 조회/저장 열이 모두 스키마 SQL에 존재함', () => {
   const schema = extractSchemaColumns();
   assert.ok(schema.todo_schedules && schema.todo_schedules.has('target_time'), 'todo_schedules 스키마 파싱 확인');
   assert.ok(schema.equipment_jobs && schema.equipment_jobs.has('start_code'), 'equipment_jobs 스키마 파싱 확인');
   assert.ok(schema.batches && schema.batches.has('data'), 'batches 스키마 파싱 확인');
 
-  const mobileFiles = fs.readdirSync(path.join(ROOT, 'js'))
-    .filter(f => f.startsWith('mobile_') && f.endsWith('.js'))
-    .map(f => 'js/' + f);
+  const mobileFiles = fs.readdirSync(path.join(ROOT, 'src/mobile'))
+    .map(f => 'src/mobile/' + f);
+  assert.ok(mobileFiles.some(f => extractJsQueries(fs.readFileSync(path.join(ROOT, f), 'utf8')).length), '검사할 조회문을 하나도 찾지 못함');
 
   const violations = validateJsColumns(mobileFiles, schema);
   assert.deepEqual(violations, [], `스키마에 없는 열 참조 발견: ${JSON.stringify(violations)}`);

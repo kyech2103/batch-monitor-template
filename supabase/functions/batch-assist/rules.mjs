@@ -8,7 +8,7 @@ export const LIMITS = {
   bodyBytes: 32 * 1024, textChars: 2000, authChars: 4096,
   lots: 50, lotChars: 50, zones: 40, zoneNameChars: 30,
   changes: 60, memoChars: 200, quoteChars: 200, notesChars: 500, qtyMax: 1000000,
-  maxLots: 4 // 한 번에 바꿀 수 있는 배치 수 (js/ai_input/core.js MAX_LOTS와 같아야 함)
+  maxLots: 4 // 한 번에 바꿀 수 있는 배치 수 (src/ai_input/core.ts MAX_LOTS와 같아야 함)
 };
 
 export const STEP_NAMES = { A: '공정1', B: '공정2', C: '공정3', D: '공정4', E: '공정5', inspection: '검사', packaging: '포장' };
@@ -18,7 +18,7 @@ const LOSS_STEPS = ['B', 'C', 'D', 'E', 'inspection', 'packaging'];
 
 /**
  * 어휘 표. 출력 검사가 여기서 나온다 (desc는 각 op의 뜻).
- * 삭제·생성·로트 번호 변경 op는 없다. 키 목록은 js/ai_input/core.js OPS와 같아야 한다 (테스트가 강제).
+ * 삭제·생성·로트 번호 변경 op는 없다. 키 목록은 src/ai_input/core.ts OPS와 같아야 한다 (테스트가 강제).
  * @type {Record<string, { steps: string[] | null, field: 'at' | 'qty' | 'zone' | 'text', optional?: true, stepOptional?: true, desc: string }>}
  */
 export const OPS = {

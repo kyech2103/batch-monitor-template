@@ -25,13 +25,10 @@ for (const f of FILES) {
 }
 
 const ROOT = path.resolve(__dirname, '..');
-const ALL_JS = [
-  ...fs.readdirSync(path.join(ROOT, 'js')).filter(n => n.endsWith('.js')).map(n => `js/${n}`),
-  ...fs.readdirSync(path.join(ROOT, 'src'), { recursive: true }).filter(n => /\.tsx?$/.test(n)).map(n => `src/${n.replace(/\\/g, '/')}`)
-];
+const ALL_SRC = fs.readdirSync(path.join(ROOT, 'src'), { recursive: true }).filter(n => /\.tsx?$/.test(n)).map(n => `src/${n.replace(/\\/g, '/')}`);
 // 화면 사이 메시지(iframe)는 없앴다. 다시 생기면 다른 주소에서 온 것은 버려야 한다
 test('postMessage 수신이 있으면 다른 주소의 메시지를 버림', () => {
-  for (const f of ALL_JS) {
+  for (const f of ALL_SRC) {
     const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
     for (const m of src.matchAll(/addEventListener\('message'[^\n]*\n([^\n]*\n){0,3}/g)) {
       // 처리 함수를 이름으로 넘겼으면 그 함수의 첫 줄들을 본다

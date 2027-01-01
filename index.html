@@ -423,7 +423,6 @@
 <div id="m-app" hidden></div>
 <div id="user-watermark" aria-hidden="true"></div>
 <!-- AI 입력 기능(지우려면 README "AI 입력 기능 빼기" 참고) -->
-<script src="js/ai_input/core.js"></script>
-<script src="js/ai_input/ui.js"></script>
+<script type="module">import('/src/ai_input/ai_input.ts').catch(console.error)</script>
 </body>
 </html>
