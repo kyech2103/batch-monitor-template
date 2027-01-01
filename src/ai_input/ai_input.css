@@ -1,4 +1,4 @@
-/* AI 입력 (js/ai_input/ui.js가 불러온다). PC와 모바일이 같은 dialog를 쓴다 */
+/* AI 입력 (ai_input.ts가 불러온다). PC와 모바일이 같은 dialog를 쓴다 */
 .ba-body { display: flex; flex-direction: column; gap: 12px; }
 .ba-body textarea { width: 100%; min-height: 120px; font-family: inherit; font-size: 16px; line-height: 1.5; resize: vertical; box-sizing: border-box; }
 .ba-parse { align-self: flex-start; min-width: 96px; }

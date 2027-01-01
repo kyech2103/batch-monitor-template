@@ -127,7 +127,7 @@ export const VAPID_PUBLIC_KEY = '<웹 푸시 공개 키>';
 | 선반·창고 화면의 방·칸·기본 물품 | `src/rooms/rooms.ts`(방 목록·제목), `src/rooms/shelf/defaults/*.json`(선반 기본 배치), `src/rooms/warehouse/model.ts`(창고) |
 | AI가 읽을 회사 보고 규칙 | `supabase/functions/batch-assist/decide.mjs`의 `CUSTOM_DEDUCT_RULES`, 로트 줄임말 등은 `extract.mjs`의 `takeLots` |
 
-화면 코드는 `src/` 아래 기능별 폴더에 있습니다: `main/`(PC 메인 화면·로그인), `mobile/`(휴대폰 화면), `batch/`(배치 계산·저장, PC·모바일 공용), `batches/`(배치 등록 창), `todo/`(할 일), `equipment/`(장비 예약), `pm/`(공정 담당자), `rooms/`(선반·창고), `push/`(웹 푸시), `admin/`(직원 관리).
+화면 코드는 `src/` 아래 기능별 폴더에 있습니다: `main/`(PC 메인 화면·로그인), `mobile/`(휴대폰 화면), `batch/`(배치 계산·저장, PC·모바일 공용), `batches/`(배치 등록 창), `todo/`(할 일), `equipment/`(장비 예약), `pm/`(공정 담당자), `rooms/`(선반·창고), `push/`(웹 푸시), `admin/`(직원 관리), `ai_input/`(AI 입력, 통째로 뺄 수 있음).
 
 ## 운영 전 보안 체크리스트
 
@@ -167,8 +167,8 @@ npm test                 # = node scripts/run-tests.js
 
 ## AI 입력 기능 빼기
 
-1. 삭제: `js/ai_input/`, `supabase/functions/batch-assist/`, `tests/batch_assist_*`, `tests/fixtures/batch_assist/`, `tests/e2e/qa_runner_batch_assist.py`
-2. `index.html`의 `<!-- AI 입력 기능 ... -->` 블록(주석 + script 2줄)과 `scripts/run-tests.js` `E2E_RUNNERS`의 `'qa_runner_batch_assist.py'` 삭제
+1. 삭제: `src/ai_input/`, `supabase/functions/batch-assist/`, `tests/batch_assist_*`, `tests/fixtures/batch_assist/`, `tests/e2e/qa_runner_batch_assist.py`
+2. `index.html`의 `<!-- AI 입력 기능 ... -->` 블록(주석 + script 1줄)과 `scripts/run-tests.js` `E2E_RUNNERS`의 `'qa_runner_batch_assist.py'` 삭제
 3. `supabase/schema.sql`의 "AI 입력 해석 기록" 절(`assist_log`, `flag_assist_log`) 삭제
 4. `node scripts/run-tests.js`
 

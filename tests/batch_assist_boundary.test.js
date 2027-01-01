@@ -6,12 +6,12 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const MENTION = /batch[_-]?assist|ai_input|AI 입력/i;
-const SOURCE = /\.(html|js|mjs|ts|css|py)$/;
+const SOURCE = /\.(html|js|mjs|tsx?|mts|css|py)$/;
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'graphify-out', '__pycache__']);
-const OWNED = ['js/ai_input/', 'supabase/functions/batch-assist/', 'tests/batch_assist_', 'tests/fixtures/batch_assist/', 'tests/e2e/qa_runner_batch_assist.py'];
+const OWNED = ['src/ai_input/', 'supabase/functions/batch-assist/', 'tests/batch_assist_', 'tests/fixtures/batch_assist/', 'tests/e2e/qa_runner_batch_assist.py'];
 // 기존 파일에 허용하는 단 하나의 연결 지점. 이 글자를 지우면 기능이 빠진다
 const HOOKS = {
-  'index.html': '<!-- AI 입력 기능(지우려면 README "AI 입력 기능 빼기" 참고) -->\n<script src="js/ai_input/core.js"></script>\n<script src="js/ai_input/ui.js"></script>\n',
+  'index.html': '<!-- AI 입력 기능(지우려면 README "AI 입력 기능 빼기" 참고) -->\n<script type="module">import(\'/src/ai_input/ai_input.ts\').catch(console.error)</script>\n',
   'scripts/run-tests.js': ", 'qa_runner_batch_assist.py'"
 };
 

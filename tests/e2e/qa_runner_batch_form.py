@@ -81,7 +81,7 @@ def test_template_cycle(browser):
             f"C 소요={val(f, '#dur-C')}, A 시작='{val(f, '#start-A')}'")
     f.fill("#start-A", "11190800")
     page.wait_for_timeout(200)
-    t0 = datetime(datetime.now().year, 11, 19, 8, 0)
+    t0 = datetime(page.evaluate("() => new Date().getFullYear()"), 11, 19, 8, 0)  # 화면은 가짜 날짜를 쓴다
     want = (t0 + timedelta(minutes=ofs["E"]["endOffset"])).strftime("%m%d%H%M")
     w.check("시작 시각 하나로 공정5 종료까지", val(f, "#end-E") == want, f"공정5 종료={val(f, '#end-E')}, 기대={want}")
 

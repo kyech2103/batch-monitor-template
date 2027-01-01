@@ -1,4 +1,4 @@
-/** PC 화면 아래 알림 (.floorplan-toast). js/ 스크립트도 전역 showToast로 부른다 */
+/** PC 화면 아래 알림 (.floorplan-toast). 다른 화면 코드는 전역 showToast로 부른다 */
 let timer: ReturnType<typeof setTimeout> | undefined;
 export function showToast(message: string, duration = 3000): void {
   let el = document.getElementById('floorplan-toast');

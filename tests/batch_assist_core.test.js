@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const Core = require('../js/ai_input/core.js');
+const Core = require('../src/ai_input/core.ts');
 const shared = require('../supabase/functions/batch-assist/rules.mjs');
 
 const FIX = path.join(__dirname, 'fixtures', 'batch_assist');

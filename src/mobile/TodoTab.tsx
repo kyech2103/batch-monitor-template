@@ -12,11 +12,6 @@ import { getHolidays, regenerateTodos } from '../todo/TodoModal';
 type Bridge = MobileBridgeLike & {
   openOperatorModal?(forceNew?: boolean): void;
 };
-declare global {
-  interface Window {
-    MobileTodo?: { openScheduleConfirmSheet: typeof openScheduleConfirmSheet; handleApplySchedule: typeof handleApplySchedule };
-  }
-}
 
 // 탭을 다시 열어도 고른 날짜와 보기는 유지한다
 let selectedDate: Date | null = null;

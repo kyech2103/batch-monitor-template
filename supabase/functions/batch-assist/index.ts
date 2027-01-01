@@ -20,7 +20,7 @@ export type Deps = {
   saveLog: (row: object) => Promise<number | null>;
 };
 
-/** 실패 reason은 화면 문구와 1:1 (js/ai_input/ui.js ASSIST_REASON_TEXT). */
+/** 실패 reason은 화면 문구와 1:1 (src/ai_input/ai_input.ts REASON_TEXT). */
 type Reason = 'bad_request' | 'too_long' | 'auth' | 'rate' | 'model' | 'disabled' | 'too_many_lots';
 
 const CORS = {

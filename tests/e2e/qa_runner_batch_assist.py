@@ -115,7 +115,7 @@ def open_page(browser, state, worker=WORKER, mobile=False, block_ai=False):
     page.route("**/*", lambda r: handle_routes(r, state))
     qa_runner_common.block_realtime(page)
     if block_ai:
-        page.route("**/js/ai_input/**", lambda r: r.fulfill(status=404, body=""))
+        page.route("**/assets/ai_input-*", lambda r: r.fulfill(status=404, body=""))
     init = f"localStorage.setItem('APP_BATCH_RECORDS', JSON.stringify({json.dumps(state.mock_batches)}));"
     init += qa_runner_common.login_js(worker) if worker else "localStorage.removeItem('APP_VERIFIED_OPERATOR');"
     page.add_init_script(init)
@@ -337,7 +337,7 @@ def test_ac8_ac9_ac10(browser, state):
 
 
 def test_ac11_without_ai_folder(browser, state):
-    print("\n--- [AC11] AI 폴더 없이도 앱 정상 (js/ai_input/ 요청을 404로) ---")
+    print("\n--- [AC11] AI 파일 없이도 앱 정상 (ai_input 묶음 요청을 404로) ---")
     state.mock_batches = make_batches()
     for mobile in (False, True):
         ctx, page = open_page(browser, state, mobile=mobile, block_ai=True)
